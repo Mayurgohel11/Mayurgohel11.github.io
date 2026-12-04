@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG: What It Actually Is and When It’s Worth Building — Mayur Gohel</title>
+  <meta name="description" content="RAG: What It Actually Is and When It's Worth Building — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">AI Engineering</span>
+  <h1>RAG: What It Actually Is and When It’s Worth Building</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>RAG — Retrieval-Augmented Generation — is one of those terms that's become common enough in AI conversations that people nod when they hear it, often without being entirely sure what it means in practice.</p>
+<p>I've been working with RAG-based systems for a while now. Here's how I actually explain it.</p>
+<hr>
+<h2>The Problem RAG Solves</h2>
+<p>Large language models are trained on a lot of data, up to a certain point in time. They know a lot of things, but they don't know what's in your organisation's documents. They don't know what your internal policies say, what your product specifications contain, or what was decided in last quarter's planning process.</p>
+<p>You could retrain a model on your internal data. That's expensive and complex, and you'd have to do it every time the data changes.</p>
+<p>RAG takes a different approach. When someone asks a question, the system first retrieves the relevant content from your document store — finding the specific documents, passages, or records most likely to contain the answer — and then passes that retrieved content to the language model along with the question. The model uses that specific context to generate its response.</p>
+<p>The practical effect: the model can answer questions about content that wasn't in its training data, and it answers based on your specific documents rather than general knowledge.</p>
+<hr>
+<h2>What It Actually Takes to Build Well</h2>
+<p>A lot of RAG implementations I've seen work in demo but break down in production. The gap is usually in a few specific places.</p>
+<p><strong>Chunking and indexing.</strong> Documents need to be split into chunks that are small enough to retrieve precisely but large enough to be useful. Getting this right requires understanding the structure of your documents. A technical specification needs to be chunked differently to a policy document or a conversation transcript.</p>
+<p><strong>Embedding quality.</strong> The retrieval step depends on converting both the query and the document chunks into vector representations and finding the nearest matches. The quality of that retrieval depends heavily on the embedding model used and whether it's appropriate for your domain and language style.</p>
+<p><strong>Retrieval precision.</strong> A common failure mode is retrieving chunks that are superficially related to the query but don't actually contain the answer. The model then generates a response based on adjacent information — which often sounds plausible but is wrong. Building good retrieval requires careful evaluation with real queries against real content.</p>
+<p><strong>Handling unknowns.</strong> What should the system do when the answer isn't in the document store? A well-built RAG system should say so clearly. Many poorly-built ones hallucinate a confident answer. This is the failure mode that most damages user trust.</p>
+<hr>
+<h2>When RAG Is the Right Tool</h2>
+<p>RAG works well in a few specific scenarios.</p>
+<p>Large, relatively stable document libraries where users regularly need to find specific information — policy documentation, technical specifications, product catalogues, legal contracts. The retrieval layer handles the search; the generative layer handles the natural language response.</p>
+<p>Question-answering over data that changes frequently enough to make retraining impractical. Internal knowledge bases, meeting notes, project documentation — things that update regularly but that you want to make searchable.</p>
+<p>Situations where you need citations. Because RAG retrieves specific source content, you can surface the source document alongside the answer. That traceability is important in contexts where people need to verify what they're told.</p>
+<hr>
+<h2>When It's Probably Not the Right Tool</h2>
+<p>RAG isn't the right choice when you need to reason across a large volume of data simultaneously — that's more of a structured analytics problem. It's not the right choice when your documents are very short, since you lose most of the retrieval benefit. And it's not the right choice when the information the system needs is better represented in a database with structured queries.</p>
+<hr>
+<h2>What I Focus on When Evaluating RAG</h2>
+<p>Before building a RAG system, I want to understand three things.</p>
+<p>What corpus is it operating over, and how well-structured is that content? The dirtier and less consistent the source documents, the harder good retrieval is to achieve.</p>
+<p>What's the tolerance for incorrect answers? RAG systems can be wrong — either because retrieval fails or because the model misreads retrieved content. If being wrong in this application has significant consequences, the system design needs robust uncertainty handling and human review.</p>
+<p>How will we know if it's working? Defining evaluation criteria upfront — what good retrieval looks like, what an acceptable answer looks like — is essential. Without that, you're shipping into the dark.</p>
+<hr>
+<p>RAG is genuinely useful technology. It's also one of those areas where the demo looks better than the production system if you don't invest in getting the details right. Getting those details right is entirely possible — it just requires more thoughtfulness than a lot of teams apply early on.</p>
+</article>
+<div class="post-footer">
+  <div><a href="09-ai-readiness-honest-checklist.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="11-the-single-version-of-truth-problem.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
