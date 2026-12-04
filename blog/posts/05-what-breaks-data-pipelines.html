@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Actually Breaks Data Pipelines (It’s Rarely the Pipeline) — Mayur Gohel</title>
+  <meta name="description" content="What Actually Breaks Data Pipelines — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Data Engineering</span>
+  <h1>What Actually Breaks Data Pipelines (It’s Rarely the Pipeline)</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>I've spent a good portion of my career maintaining, debugging, and rebuilding data pipelines. If I had to name the single most common thing I've learned from that work, it's this: when a pipeline breaks, the pipeline is usually the last place you should look.</p>
+<hr>
+<h2>The Alert Goes Off at 7am</h2>
+<p>Here's a scenario I've lived more times than I'd like. An alert fires. A downstream report is showing stale data. The pipeline failed at some point overnight.</p>
+<p>The instinct — especially if you're the person who built the pipeline — is to look at the pipeline code. Check the logs. Find the error. Fix the error.</p>
+<p>Sometimes that's the right path. But more often, what you find in the logs is a symptom. The error message tells you that something failed, but not why the input conditions that the pipeline assumed were reliable turned out not to be.</p>
+<hr>
+<h2>The Real Causes I've Seen Most Often</h2>
+<p><strong>Schema changes in source systems.</strong> A source system gets updated — a column gets renamed, a data type changes, a new nullable field is added where a not-null was assumed. Nobody notified the data team because from the application team's perspective, it was a minor change. From the pipeline's perspective, it's a breaking change.</p>
+<p>This is the most common cause of pipeline failure I've encountered, and it's almost always a process problem rather than a technical one. The technical fix is schema validation and alerting. The process fix is getting application teams to treat schema changes as events that downstream consumers need to know about.</p>
+<p><strong>Unexpected data volumes.</strong> A pipeline runs fine at the expected data volume and breaks at twice that volume — not because of a code error but because a timeout fires, a memory limit is hit, or a batch size assumption breaks down. These failures often don't appear in testing because nobody tested at two or three times the expected scale.</p>
+<p><strong>Upstream delays.</strong> The pipeline assumes data will be available by 2am. Usually it is. But sometimes the upstream process runs late — an ETL from a third-party system, a nightly job on a source database that ran long. The pipeline kicks off on schedule, finds incomplete data, and either fails or produces results that are quietly wrong.</p>
+<p><strong>Silent data quality degradation.</strong> This is the scariest one. The pipeline doesn't fail. It runs fine. But the source data has degraded in a way that the pipeline doesn't detect — missing values that weren't missing before, duplicate rows from a source that wasn't generating them previously, date fields that have shifted time zones without announcement.</p>
+<p>The output looks normal. The reports run. And somewhere in a finance meeting, someone is making a decision based on numbers that are off in a way that won't be discovered until it's caused a real problem.</p>
+<hr>
+<h2>What I Do Differently Now</h2>
+<p>I've started thinking about pipeline reliability in three layers, each of which needs its own approach.</p>
+<p><strong>Infrastructure reliability</strong> — the compute, the scheduling, the connectivity. This is the layer most people think about when they think about pipelines. It matters, but it's often the most stable layer.</p>
+<p><strong>Contract reliability</strong> — the implicit assumptions between the pipeline and its sources. What schema is expected. What volume range is normal. What time the data will be available. Making these contracts explicit, versioned, and monitored changes how you think about failures entirely.</p>
+<p><strong>Data quality monitoring</strong> — continuous checking of the data flowing through, not just whether the pipeline ran. Row counts, null rates, distribution checks, referential integrity. This catches the silent failures that are the hardest to find.</p>
+<hr>
+<h2>The Organisational Bit</h2>
+<p>The contracts layer is where I've seen the most opportunity, and it requires the most cross-team work. Source system teams and data platform teams need a shared understanding of what constitutes a breaking change and what process exists when one happens.</p>
+<p>That's not a technical problem. It's a communication and organisational design problem. And it's the layer that most data teams don't invest in until something goes seriously wrong.</p>
+<p>Building resilient pipelines isn't just about better code. It's about building the relationships and processes that make failure modes visible before they become incidents.</p>
+<p>That work is less satisfying than fixing a gnarly bug. But it compounds over time in a way that good code alone doesn't.</p>
+</article>
+<div class="post-footer">
+  <div><a href="04-the-dashboard-problem.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="06-ai-and-data-quality.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
