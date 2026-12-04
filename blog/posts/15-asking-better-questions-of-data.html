@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Most Valuable Data Skill I've Developed Isn't Technical — Mayur Gohel</title>
+  <meta name="description" content="The Most Valuable Data Skill I've Developed Isn't Technical — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --card: #111A2E; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; --radius: 16px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; letter-spacing: -0.3px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .nav-back::before { content: '←'; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+    .post-byline span::before { content: '·'; margin-right: 12px; }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; letter-spacing: -0.3px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Data Strategy</span>
+  <h1>The Most Valuable Data Skill I’ve Developed Isn’t Technical</h1>
+  <div class="post-byline">Mayur Gohel <span>Data Architect</span></div>
+</header>
+<article class="post-body">
+<p>After fifteen years in data, the skill I've come to value most isn't a technical one. It's the ability to ask better questions of data before deciding what to build.</p>
+<hr>
+<h2>The Instinct to Build</h2>
+<p>There's a bias in data work toward building things. When a problem is identified, the instinct is to design a solution — a pipeline, a model, a dashboard — and start building.</p>
+<p>This instinct is understandable. It's satisfying. It produces visible output. And it's often wrong.</p>
+<p>The number of times I've built something that answered a question nobody was actually asking, or that addressed a symptom rather than the underlying cause, has taught me to slow down at the beginning in a way I didn't when I was earlier in my career.</p>
+<hr>
+<h2>What “Better Questions” Actually Means</h2>
+<p>Asking better questions of data isn't about being more rigorous or more methodologically careful, although that matters. It's about asking questions that connect to decisions.</p>
+<p>Data is only useful insofar as it changes what someone does. If a piece of analysis produces a number and that number doesn't affect any decision — or if the decision would have been the same regardless of what the number showed — the analysis wasn't worth doing.</p>
+<p>The question I've started asking before beginning any analysis is: what decision will this inform, and what would need to be true for that decision to go differently?</p>
+<p>If I can't answer that question, I'm not confident the analysis will produce value.</p>
+<hr>
+<h2>The Exploration vs. Decision Distinction</h2>
+<p>That's not to say all data work needs to map to a predetermined decision. Exploratory analysis — looking at data without a specific hypothesis, to see what patterns emerge — is legitimate and sometimes produces genuinely useful unexpected findings.</p>
+<p>But even exploratory work is more valuable when you can articulate what you're looking for at a rough level. “I want to understand the dynamics of customer churn” is better than “I want to look at customer data.” It shapes what you look at, what you consider interesting, and how you evaluate what you find.</p>
+<p>The absence of that rough framing is usually what turns exploratory work into meandering work — analysis that produces observations without conclusions.</p>
+<hr>
+<h2>The Specific Skills That Help</h2>
+<p>Over time I've developed a few habits that I think help with question quality.</p>
+<p><strong>Talk to the decision-maker before the analyst.</strong> When I get a data request, the most useful person to talk to isn't the analyst who will use the data — it's the person who will act on the finding. Understanding their context, their current beliefs, what would change their mind, makes the analysis significantly more targeted.</p>
+<p><strong>Ask “what would change your view?”</strong> This is a question I picked up from someone much more experienced than me and it's become a staple. If someone believes X, what data would cause them to believe Y? If the answer is “nothing” — if they're asking for data to confirm rather than to test — the analysis serves a different purpose than informing a decision.</p>
+<p><strong>Distinguish between “what happened” and “why it happened.”</strong> Most analytics is built to answer the former. The decisions that actually change behaviour usually need the latter. Building a bridge between descriptive analytics and explanatory analysis is hard — it often requires domain expertise, not just data skill — but it's where the most useful work is.</p>
+<hr>
+<h2>The Quantity Trap</h2>
+<p>One of the most common patterns I see in organisations that are early in their data journey is treating quantity as a proxy for quality. More dashboards. More reports. More data sources integrated.</p>
+<p>The teams I've seen get genuine value from data tend to focus. They have fewer metrics that they care about deeply. They invest in understanding those metrics well rather than adding more to cover more ground. They ask harder questions about the data they have before collecting more.</p>
+<p>That discipline is rare. The pressure in most organisations runs the other way — toward more coverage, more visibility, more outputs. Resisting that pressure in favour of depth and focus is, in my experience, what separates data work that changes decisions from data work that documents the past.</p>
+<hr>
+<h2>What I’d Tell Someone Starting in Data Now</h2>
+<p>If I could give one piece of advice to someone early in a data career, it's this: spend as much time getting clear on the question as you do building the answer.</p>
+<p>The technical skills — writing good SQL, designing clean data models, building reliable pipelines — are learnable and important. But they're table stakes. The ability to understand a business problem clearly enough to define what a useful answer looks like is what makes data work genuinely valuable.</p>
+<p>That skill is harder to develop and harder to demonstrate. But it compounds in a way the technical skills don't, because it determines whether the technical work gets used.</p>
+<hr>
+<p>More data is rarely the answer. A better question almost always is.</p>
+</article>
+<div class="post-footer">
+  <div><a href="14-how-bad-data-hides.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
