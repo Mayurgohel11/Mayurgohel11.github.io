@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What I Actually Think About Data Governance — Mayur Gohel</title>
+  <meta name="description" content="What I Actually Think About Data Governance — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --card: #111A2E; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; --radius: 16px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; letter-spacing: -0.3px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .nav-back::before { content: '←'; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; letter-spacing: -0.3px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Data Governance</span>
+  <h1>What I Actually Think About Data Governance</h1>
+  <div class="post-byline">Mayur Gohel <span>Data Architect</span></div>
+</header>
+<article class="post-body">
+<p>Data governance has a reputation problem. Mention it in a room of data engineers and you'll get polite nods and quiet eye-rolls. Mention it to business stakeholders and you'll often get confusion about what it even means.</p>
+<p>I've spent enough time working close to governance programmes to have opinions about why that is — and what actually makes governance work.</p>
+<hr>
+<h2>Why Governance Gets a Bad Reputation</h2>
+<p>Most governance programmes I've encountered were designed with control as the primary goal. Who owns this dataset. Who can access it. Who approves changes to the schema. What the master data definitions are.</p>
+<p>That's not wrong, exactly. But when control becomes the organising principle, governance starts to feel like bureaucracy. Data teams see it as overhead. Business users see it as obstacles. And the programme gradually loses the support it needs to do anything useful.</p>
+<p>I think governance gets into trouble when it's positioned as a risk management activity rather than a capability-building one.</p>
+<hr>
+<h2>The Framing That Actually Works</h2>
+<p>The governance work I've seen succeed was framed around a simple question: how confident are we in this data, and how do we increase that confidence?</p>
+<p>That shifts the conversation from "who approves changes" to "what do we need to trust this data enough to act on it." Those are different questions, and they lead to very different programmes.</p>
+<p>Confidence in data comes from a few things: knowing where it comes from, knowing how it's been transformed, knowing when it was last validated, and knowing what it means in business terms. Good governance creates the systems that make all of that visible.</p>
+<hr>
+<h2>The Practical Bit: What I'd Actually Build</h2>
+<p>If I were setting up a governance function from scratch, I'd focus on three things before anything else.</p>
+<p><strong>A data dictionary that people actually use.</strong> Not a document that gets created and never looked at again, but a living catalogue that's part of how people work with data. This means it has to live close to where the data is used — integrated into the BI tool, the data warehouse interface, wherever analysts actually spend their time.</p>
+<p><strong>Defined data owners.</strong> Not "the team owns this" but a named person who is accountable for the accuracy and completeness of a specific domain. That person doesn't have to be technical. They have to care about whether the data is right and have enough organisational standing to do something about it when it isn't.</p>
+<p><strong>A process for raising data quality issues.</strong> This sounds basic, but I've worked in organisations where nobody knew how to report a data problem or who to tell when they found one. If surfacing issues is hard, people stop surfacing them. Problems accumulate silently until they're serious.</p>
+<hr>
+<h2>What Governance Doesn't Fix</h2>
+<p>One thing I want to be honest about: governance doesn't fix the underlying data. If your source systems are producing inconsistent data, governance gives you a framework for detecting and responding to that — but it doesn't eliminate the root cause.</p>
+<p>I've seen teams invest heavily in governance programmes and end up with better-documented bad data. That's not nothing — visibility is valuable — but it's worth being clear about the limits.</p>
+<p>Governance is infrastructure for trust. Trust is built over time, incrementally, through a lot of small unglamorous work. There's no programme design that shortcuts that.</p>
+<hr>
+<h2>The People Problem</h2>
+<p>The hardest part of governance isn't the technology or the process design. It's the people part.</p>
+<p>Getting different business units to agree on a shared definition of "customer" or "revenue" or "active user" requires someone to have difficult conversations, arbitrate disagreements, and sometimes make unpopular decisions. That work doesn't fit neatly into a data team's remit, and it often doesn't have a clear owner.</p>
+<p>The governance programmes I've seen work had senior sponsorship — not just nominal, but active. Someone who would take the call when a business unit pushed back. Someone who understood why the work mattered and could explain it convincingly.</p>
+<p>Without that, even a well-designed programme tends to stall at the point of first real friction.</p>
+<hr>
+<p>Governance isn't glamorous work. But it's the kind of work that makes everything else more reliable. I find that trade-off worth making.</p>
+</article>
+<div class="post-footer">
+  <div><a href="02-lessons-from-data-migrations.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="04-the-dashboard-problem.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
