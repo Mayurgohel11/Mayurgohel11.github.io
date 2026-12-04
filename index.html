@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayur Gohel — Data Architect</title>
+<meta name="description" content="Mayur Gohel — Data Architect with 15+ years in data architecture, engineering, migration and BI. Microsoft Fabric, Azure Synapse, Databricks, medallion lakehouses and AI-ready data platforms.">
+<meta property="og:title" content="Mayur Gohel — Data Architect">
+<meta property="og:description" content="15+ years designing data platforms that businesses can trust — and that are ready for AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1220; --ink2:#111A2E; --text:#334155; --muted:#64748B; --line:#E2E8F0;
+  --bg:#F8FAFC; --card:#FFFFFF; --accent:#0EA5A4; --accent2:#22C55E; --accent-soft:#E6F7F6;
+  --radius:18px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;color:var(--ink);line-height:1.2}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:"Space Grotesk";font-weight:700;color:#fff;font-size:20px;letter-spacing:.2px}
+.logo span{color:var(--accent)}
+.links{display:flex;gap:26px}
+.links a{color:#CBD5E1;font-size:15px;font-weight:500;transition:color .2s}
+.links a:hover{color:#fff}
+@media(max-width:760px){.links{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% -10%,rgba(14,165,164,.35),transparent 60%),radial-gradient(700px 400px at -10% 110%,rgba(34,197,94,.18),transparent 60%),var(--ink);color:#E2E8F0;padding:96px 0 110px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.4px);background-size:26px 26px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(14,165,164,.14);border:1px solid rgba(14,165,164,.4);color:#5EEAD4;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:22px}
+.hero h1{color:#fff;font-size:clamp(40px,6vw,64px);margin-bottom:14px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#5EEAD4,#86EFAC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .role{font-size:22px;color:#CBD5E1;margin-bottom:20px;font-weight:500}
+.hero p.lead{font-size:18px;color:#94A3B8;max-width:560px;margin-bottom:34px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;font-weight:600;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#14B8A6);color:#fff;box-shadow:0 10px 26px rgba(14,165,164,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(14,165,164,.45)}
+.btn-ghost{border:1px solid rgba(255,255,255,.18);color:#E2E8F0}
+.btn-ghost:hover{background:rgba(255,255,255,.06);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+
+/* hero visual */
+.stack{position:relative;height:380px}
+.layer{position:absolute;left:0;right:0;border-radius:18px;padding:20px 22px;color:#fff;box-shadow:0 20px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.layer b{font-family:"Space Grotesk";font-size:18px;display:block}
+.layer small{color:rgba(255,255,255,.75);font-size:13.5px}
+.l1{top:0;background:linear-gradient(135deg,#B7791F,#D69E2E);transform:translateX(36px)}
+.l2{top:120px;background:linear-gradient(135deg,#64748B,#94A3B8);transform:translateX(18px)}
+.l3{top:240px;background:linear-gradient(135deg,#0EA5A4,#22C55E)}
+.layer .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.35);margin-top:12px;overflow:hidden}
+.layer .bar i{display:block;height:100%;background:#fff;border-radius:3px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{display:none}.hero{padding:72px 0 80px}}
+
+/* stats */
+.stats{margin-top:-46px;position:relative;z-index:2}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--card);border-radius:var(--radius);padding:24px;box-shadow:0 12px 30px rgba(15,23,42,.08);border:1px solid var(--line)}
+.stat b{display:block;font-family:"Space Grotesk";font-size:34px;color:var(--ink)}
+.stat span{color:var(--muted);font-size:15px}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:88px 0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:13.5px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(30px,4vw,40px);margin-bottom:16px}
+.sub{color:var(--muted);max-width:640px;margin-bottom:44px}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about p{margin-bottom:16px}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.facts div:last-child{border:0}
+.facts span{color:var(--muted)}
+.facts b{color:var(--ink);text-align:right}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(15,23,42,.10);border-color:#B6E8E6}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ic svg{width:26px;height:26px;stroke:var(--accent)}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{font-size:15.5px;color:var(--text)}
+
+/* projects */
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.proj{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:860px){.proj{grid-template-columns:1fr}}
+.pcard{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:linear-gradient(180deg,#fff,#FAFCFD);position:relative;transition:transform .25s,box-shadow .25s}
+.pcard:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(15,23,42,.09)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.tag.wip{color:#B45309;background:#FEF3C7}
+.pcard h3{font-size:21px;margin-bottom:10px}
+.pcard p{font-size:15.5px;margin-bottom:14px}
+.pcard ul{list-style:none;margin-bottom:16px}
+.pcard li{font-size:15px;padding-left:22px;position:relative;margin-bottom:6px}
+.pcard li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--accent2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;font-weight:600;color:#0F766E;background:#F0FDFA;border:1px solid #CCFBF1;padding:4px 11px;border-radius:999px}
+
+/* timeline */
+.tl{position:relative;margin-left:10px}
+.tl::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2))}
+.job{position:relative;padding:0 0 38px 34px}
+.job::before{content:"";position:absolute;left:-7px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.job .when{font-size:14px;color:var(--accent);font-weight:700;letter-spacing:.3px}
+.job h3{font-size:20px;margin:4px 0 2px}
+.job .co{color:var(--muted);font-weight:600;font-size:15.5px;margin-bottom:8px}
+.job p{font-size:15.5px;max-width:780px}
+
+/* stack */
+.tech{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.tech{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tech{grid-template-columns:1fr}}
+.tech .card h3{font-size:17px;margin-bottom:14px}
+.tech .chips span{background:#F8FAFC;color:var(--ink2);border-color:var(--line)}
+
+/* contact */
+.contact{background:var(--ink);color:#CBD5E1;text-align:center;padding:96px 0;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 50% 0%,rgba(14,165,164,.3),transparent 70%)}
+.contact .wrap{position:relative}
+.contact h2{color:#fff}
+.contact .sub{margin:0 auto 34px;color:#94A3B8}
+.contact .btns{justify-content:center}
+footer{background:#070C17;color:#64748B;text-align:center;font-size:14px;padding:22px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Mayur<span>.</span>Gohel</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="pill">● Azure Data Architect · Ahmedabad, India</div>
+      <h1>Hi, I'm <em>Mayur Gohel</em></h1>
+      <div class="role">I design data platforms businesses can trust — and that are ready for AI.</div>
+      <p class="lead">15+ years building enterprise data platforms. Today I architect Microsoft Fabric lakehouses and Azure Synapse warehouses — governed, AI/ML-ready foundations for real-time Power BI analytics.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Get in touch
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://github.com/Mayurgohel11" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mayur-gohel-a513111a/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11.25H3zM9.5 9.75h3.8v1.54h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.03c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg>
+          LinkedIn</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="layer l1"><b>Gold</b><small>Business-ready models & KPIs</small><div class="bar"><i style="width:92%"></i></div></div>
+      <div class="layer l2"><b>Silver</b><small>Cleaned, conformed, validated</small><div class="bar"><i style="width:78%"></i></div></div>
+      <div class="layer l3"><b>Bronze</b><small>Raw data from every source</small><div class="bar"><i style="width:64%"></i></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><b>15+</b><span>Years building data platforms</span></div>
+    <div class="stat reveal"><b>15</b><span>Engineers led as team lead</span></div>
+    <div class="stat reveal"><b>40%</b><span>Faster processing from a pipeline redesign</span></div>
+    <div class="stat reveal"><b>250+</b><span>Production database systems deployed</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="eyebrow">About me</div>
+      <h2>From databases to data platforms</h2>
+      <p>I began my career in 2008, building and supporting database solutions — including SQL Server platforms deployed across 250+ Indian university libraries. From there I moved into BI, SQL development and DBA work for US public-safety and healthcare products, then into data engineering, large-scale migrations and data architecture, leading teams of up to 15 engineers.</p>
+      <p>For the last few years my focus has been the Microsoft Azure ecosystem: Medallion lakehouses on Microsoft Fabric, enterprise warehouses on Azure Synapse, and pipelines on Azure Data Factory, Databricks and Cosmos DB — with governance, metadata and data quality built in from day one, so the data is ready for analytics and machine learning.</p>
+    </div>
+    <div class="facts reveal">
+      <div><span>Current role</span><b>Data Architect</b></div>
+      <div><span>Experience</span><b>15+ years</b></div>
+      <div><span>Location</span><b>Ahmedabad, India</b></div>
+      <div><span>Focus</span><b>Fabric · Synapse · Databricks</b></div>
+      <div><span>Certification</span><b>AWS Database – Specialty</b></div>
+      <div><span>Education</span><b>B.E. IT, Gujarat University</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Expertise</div>
+    <h2>What I do</h2>
+    <p class="sub">End-to-end data work — from the first database design to the dashboard on the CEO's screen.</p>
+    <div class="grid3">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3>Data Architecture</h3><p>OLTP and OLAP design, dimensional modelling, multi-tenant and multi-currency platforms built to scale.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></div><h3>Data Engineering</h3><p>Batch and near-real-time pipelines with Azure Data Factory, Microsoft Fabric and Databricks, with monitoring and alerting built in.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10l-3-3M17 17H7l3 3"/></svg></div><h3>Data Migration</h3><p>Homogeneous and heterogeneous migrations from SQL Server, Oracle, PostgreSQL, MySQL and MongoDB to modern cloud platforms.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>BI &amp; Analytics</h3><p>Power BI and Tableau dashboards, semantic models and KPI design that leaders actually use to make decisions.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Governance &amp; Quality</h3><p>Data standards, validation frameworks, access control and encryption — so data stays accurate, consistent and secure.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><h3>AI-Ready Data</h3><p>Clean, governed foundations — medallion layers, semantic models and metadata — that make analytics and AI work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">Selected work</div>
+    <h2>Projects &amp; case studies</h2>
+    <p class="sub">A few highlights from my work. Client details are kept general.</p>
+    <div class="proj">
+      <div class="pcard reveal">
+        <span class="tag">Lakehouse</span>
+        <h3>Fabric Medallion Lakehouse for infrastructure monitoring</h3>
+        <p>Architected a Microsoft Fabric lakehouse (Bronze → Silver → Gold) and Azure Synapse warehouses powering real-time Power BI analytics for a hybrid infrastructure-monitoring platform.</p>
+        <ul><li>ADF ingestion from SQL Server, PostgreSQL, Oracle and MySQL, plus APIs and Logic Apps</li><li>Databricks validation and schema/quality checks on telemetry data</li><li>Monitoring, alerting and CI/CD improvements across Azure services</li></ul>
+        <div class="chips"><span>Microsoft Fabric</span><span>Azure Synapse</span><span>ADF</span><span>Databricks</span><span>Power BI</span></div>
+      </div>
+      <div class="pcard reveal">
+        <span class="tag">Architecture</span>
+        <h3>Multi-tenant global operator platform</h3>
+        <p>Designed a multi-tenant, multi-currency, multi-language platform on Azure Cosmos DB for a global operator network, with a unique schema per project.</p>
+        <ul><li>Led a 15-engineer transaction data monitoring team</li><li>Real-time streaming with Stream Analytics and Event Hubs</li><li>Encryption, access management and auditing built in</li></ul>
+        <div class="chips"><span>Cosmos DB</span><span>Event Hubs</span><span>Stream Analytics</span><span>ADLS</span></div>
+      </div>
+      <div class="pcard reveal">
+        <span class="tag">Data engineering</span>
+        <h3>ETL redesign — 40% faster processing</h3>
+        <p>Redesigned end-to-end pipelines into a data warehouse using Kimball and Inmon models, with data quality checks and validation built in.</p>
+        <ul><li>40% improvement in data-processing time</li><li>Scalable storage and processing on Azure Synapse and Blob Storage</li><li>Executive dashboards in Power BI and Tableau</li></ul>
+        <div class="chips"><span>Azure Synapse</span><span>ADF</span><span>Databricks</span><span>Power BI</span></div>
+      </div>
+      <div class="pcard reveal">
+        <span class="tag">Modernization</span>
+        <h3>Enterprise ETL modernization</h3>
+        <p>Migrated legacy SSIS pipelines to Azure Data Factory and onward to Azure Synapse across multiple production platforms, including an AP-automation product.</p>
+        <ul><li>SSIS → ADF → Synapse migration path</li><li>SSAS OLAP models and SSRS reporting</li><li>Role-based access and encryption for financial data</li></ul>
+        <div class="chips"><span>SSIS</span><span>Azure Data Factory</span><span>Azure Synapse</span><span>SSAS</span></div>
+      </div>
+      <div class="pcard reveal">
+        <span class="tag">Migration</span>
+        <h3>Public-safety &amp; healthcare data</h3>
+        <p>Led database development, migrations and BI reporting across four public-safety and healthcare products, including HL7 data movement for hospital systems.</p>
+        <ul><li>Masking and encryption for sensitive, regulated data</li><li>Scripted migrations with live production support</li><li>Automated daily validation and reporting with SSIS/SSRS</li></ul>
+        <div class="chips"><span>SQL Server</span><span>SSIS</span><span>SSRS</span><span>HL7</span></div>
+      </div>
+      <div class="pcard reveal">
+        <span class="tag wip">In progress</span>
+        <h3>Natural-language BI agent</h3>
+        <p>An AI assistant that answers business questions in plain English — it writes the SQL, runs it, and renders the chart live.</p>
+        <ul><li>Semantic layer to keep answers consistent</li><li>Guardrails for safe, read-only queries</li><li>Open-source demo on GitHub (coming soon)</li></ul>
+        <div class="chips"><span>LLM</span><span>Text-to-SQL</span><span>Semantic layer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Experience</div>
+    <h2>Where I've worked</h2>
+    <p class="sub">15+ years across product companies, consultancies and national institutions.</p>
+    <div class="tl">
+      <div class="job reveal"><div class="when">May 2024 – Present</div><h3>Data Architect</h3><div class="co">McLaren Strategic Solutions</div><p>Architecting a Microsoft Fabric Medallion lakehouse and Azure Synapse/Fabric warehouses for real-time Power BI analytics; leading data model modernization and governance.</p></div>
+      <div class="job reveal"><div class="when">2021 – 2024</div><h3>Team Lead, Data Engineering / Data Architect</h3><div class="co">Simform Solutions</div><p>Led a 15-engineer team; multi-tenant Cosmos DB platform, Azure data lakes and warehouses, real-time streaming and large migrations.</p></div>
+      <div class="job reveal"><div class="when">2021</div><h3>Lead Data Engineer (Assistant Manager)</h3><div class="co">Accelerated Growth</div><p>End-to-end warehouse pipelines with a 40% improvement in processing time; data quality, tuning and dashboards.</p></div>
+      <div class="job reveal"><div class="when">2018 – 2021</div><h3>Senior Data Engineer</h3><div class="co">Trellissoft</div><p>ADF and Synapse pipelines with Power BI insights for healthcare products; GDPR/HIPAA/CCPA-aware governance design.</p></div>
+      <div class="job reveal"><div class="when">2018</div><h3>Senior SQL Developer</h3><div class="co">MBAF (acquired by BDO USA)</div><p>Moved ETL from SSIS to Azure Data Factory and Synapse; SSAS, SSRS and secure financial data.</p></div>
+      <div class="job reveal"><div class="when">2015 – 2018</div><h3>BI Analyst / SQL Developer</h3><div class="co">Universal Software</div><p>Database development, migration and BI across four public-safety and healthcare products; led a 3-person team.</p></div>
+      <div class="job reveal"><div class="when">2009 – 2015</div><h3>Project Officer (Database)</h3><div class="co">INFLIBNET Centre</div><p>Database solutions for library-management software deployed across 250+ university libraries in India.</p></div>
+      <div class="job reveal" style="padding-bottom:0"><div class="when">2008 – 2009</div><h3>Web Developer</h3><div class="co">Attune Infocom</div><p>Websites and e-commerce databases on Joomla and Magento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow">Toolbox</div>
+    <h2>Technologies</h2>
+    <p class="sub">Platform-neutral — I pick the right tool for the problem.</p>
+    <div class="tech">
+      <div class="card reveal"><h3>Lakehouse &amp; Analytics</h3><div class="chips"><span>Microsoft Fabric</span><span>Azure Synapse</span><span>Azure Databricks</span><span>Azure Data Explorer</span><span>HDInsight</span><span>Snowflake</span></div></div>
+      <div class="card reveal"><h3>Integration &amp; Storage</h3><div class="chips"><span>Azure Data Factory</span><span>Logic Apps</span><span>Azure Functions</span><span>Stream Analytics</span><span>Event Hubs</span><span>ADLS</span><span>Cosmos DB</span><span>Azure SQL</span></div></div>
+      <div class="card reveal"><h3>Databases &amp; BI</h3><div class="chips"><span>SQL Server</span><span>Oracle</span><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Power BI</span><span>Tableau</span><span>SSIS / SSAS / SSRS</span></div></div>
+      <div class="card reveal"><h3>Governance &amp; DevOps</h3><div class="chips"><span>Data Catalog</span><span>Metadata Mgmt</span><span>Key Vault</span><span>Azure DevOps</span><span>CI/CD</span><span>GitHub</span><span>Python / PySpark</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#5EEAD4">Contact</div>
+    <h2>Let's talk data</h2>
+    <p class="sub">Open to conversations about data architecture, Microsoft Fabric and AI-ready data platforms.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="mailto:mayur.gohel.18@gmail.com">✉ mayur.gohel.18@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mayur-gohel-a513111a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/Mayurgohel11" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> Mayur Gohel · Built with care in Ahmedabad</footer>
+
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
