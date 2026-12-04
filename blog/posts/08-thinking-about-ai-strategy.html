@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How I Think About AI Strategy Now (Versus How I Thought About It Two Years Ago) — Mayur Gohel</title>
+  <meta name="description" content="How I Think About AI Strategy Now — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">AI Strategy</span>
+  <h1>How I Think About AI Strategy Now (Versus How I Thought About It Two Years Ago)</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>Two years ago, if someone asked me how to build an AI strategy, I'd have said something about use case prioritisation, model selection, and building an MLOps capability.</p>
+<p>That's not wrong. But I think it misses the more fundamental question.</p>
+<hr>
+<h2>The Capability vs. Strategy Confusion</h2>
+<p>AI is a capability. A powerful one, with a lot of genuine applications. But it's not a strategy in the same way that a hammer isn't a construction plan.</p>
+<p>What I've seen happen repeatedly: an organisation decides it needs an AI strategy, assembles a team to build one, and produces a document that lists AI use cases the organisation could pursue. That gets called a strategy.</p>
+<p>What it's actually missing is the connection between those use cases and the specific outcomes the organisation needs to achieve — why these use cases, in what sequence, funded by what, delivered by whom, measuring success how.</p>
+<p>A use case list isn't a strategy. It's a backlog without prioritisation criteria.</p>
+<hr>
+<h2>What Changes When You Start With the Business Problem</h2>
+<p>The healthiest AI conversations I've been in started not with what AI can do but with what the organisation was trying to get better at.</p>
+<p>That reframe changes everything. If the goal is "reduce the time it takes to respond to customer queries by 40%," you can evaluate AI capabilities against that specific outcome. You can design a pilot that tests whether the approach works. You can measure whether it delivered.</p>
+<p>If the goal is "leverage AI to enhance our operations," you can't evaluate much, can't pilot meaningfully, and can't measure success. You can only continue spending.</p>
+<hr>
+<h2>The Data Foundation Question Is Real, But Nuanced</h2>
+<p>There's a view that says you can't do AI without a solid data foundation. Get your data clean, governed, and accessible first. Then build AI.</p>
+<p>There's another view that says waiting for the foundation to be perfect means never starting.</p>
+<p>My honest take is that both positions are partly right and that the resolution is sequencing.</p>
+<p>Some AI applications — particularly those that depend on clean, structured, historical data — genuinely can't work well without underlying data quality. Trying to build a demand forecasting model on inconsistent historical data produces inconsistent forecasts.</p>
+<p>Other AI applications — particularly those using large pre-trained models or retrieval-based approaches — are less sensitive to data foundation quality. A well-implemented RAG system can surface useful information from imperfect document stores.</p>
+<p>The question isn't "do we have a perfect data foundation" but "does this specific use case have the data quality it needs." That's a narrower and more answerable question.</p>
+<hr>
+<h2>The Organisational Capability That Matters Most</h2>
+<p>Looking across the AI implementations I've been close to, the factor that most consistently predicted success wasn't the technology choice or the data quality baseline.</p>
+<p>It was whether the organisation had people who could sit at the intersection of AI capability and business process and translate between the two.</p>
+<p>Not data scientists who understand models. Not business analysts who understand processes. People who understood enough about both to design solutions that actually worked in production — that fit into how decisions were made, that handled the edge cases, that could be explained to the people whose work was affected.</p>
+<p>That skill is genuinely rare. And the absence of it is why a lot of AI pilots don't make it to production.</p>
+<hr>
+<h2>What I Focus On Now</h2>
+<p>When I think about AI for a given context, I'm asking a few specific questions.</p>
+<p>What decision or process is this designed to improve, and how will we know if it has? If that question doesn't have a clear answer, I'm not confident the initiative is ready to build.</p>
+<p>What data does it depend on, and is that data reliable enough for this specific application? Not all data, just the relevant data.</p>
+<p>Who will own it after it's built? Not the team that built it — the person who maintains it, monitors it, and is accountable for it continuing to work. Without that person identified, I've rarely seen AI implementations sustain past the initial launch energy.</p>
+<hr>
+<p>The AI space is genuinely exciting. There are real applications that deliver real value. But the organisations I've seen get the most out of it are the ones that approached it with the same rigour they'd apply to any significant operational change — with clear goals, honest capability assessment, and someone accountable for the outcome.</p>
+<p>That's not a sceptical take on AI. It's just what good strategy looks like regardless of the technology involved.</p>
+</article>
+<div class="post-footer">
+  <div><a href="07-cloud-data-warehouse-tradeoffs.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="09-ai-readiness-honest-checklist.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
