@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An Honest Checklist for AI Readiness (Based on What I've Actually Seen) — Mayur Gohel</title>
+  <meta name="description" content="An Honest Checklist for AI Readiness — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">AI Readiness</span>
+  <h1>An Honest Checklist for AI Readiness (Based on What I've Actually Seen)</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>There are a lot of AI readiness frameworks floating around. Most of them are vendor-produced and assess readiness in ways that conveniently conclude you need more of whatever the vendor is selling.</p>
+<p>This isn't that. This is a set of questions I'd actually use to assess whether an organisation is in a position to get value from an AI investment — based on what I've seen work and not work.</p>
+<hr>
+<h2>The Data Questions</h2>
+<p><strong>Do you know where your data is?</strong></p>
+<p>Not in the abstract — specifically. If I asked you to find all the data your organisation has about customer churn over the last three years, could you do it in a day? Could you do it in a week?</p>
+<p>Organisations that can answer this question cleanly are genuinely rare. Most have data scattered across multiple systems, owned by different teams, in formats that require significant work to combine. That's not necessarily a blocker — but it's important to know before you design an AI use case that assumes data is accessible.</p>
+<p><strong>Do you know how reliable it is?</strong></p>
+<p>Not "is our data good" — that answer is always yes, at least initially. I mean: do you have documented data quality baselines? Do you know what percentage of records in your key tables have missing values in critical fields? Do you know how often source systems produce anomalies?</p>
+<p>If you don't have this, you don't know whether an AI output is wrong because of a model problem or a data problem. That matters a lot when something goes wrong in production.</p>
+<p><strong>Is the specific data the AI use case needs in reasonable shape?</strong></p>
+<p>This is the more practical version of the above. You don't need all your data to be clean. You need the data the specific use case depends on to be clean enough. That's a much more achievable bar.</p>
+<hr>
+<h2>The Process Questions</h2>
+<p><strong>Is there a process today that the AI would improve?</strong></p>
+<p>The best AI applications automate or enhance something that is currently being done manually — often with significant time cost or error rate. If you can't describe the current process clearly, you can't design an AI solution that improves it.</p>
+<p><strong>Who makes the decision this AI is supposed to inform?</strong></p>
+<p>If the AI is going to influence a decision, someone needs to be responsible for reviewing and acting on its output. That person needs to trust it enough to change their behaviour based on what it tells them. Have you talked to them? Do they want this?</p>
+<p><strong>What happens when the AI is wrong?</strong></p>
+<p>It will be wrong sometimes. What's the fallback? Who notices? Who is accountable? The answer to these questions tells you a lot about whether the organisation is thinking about AI as a production system or as a demo.</p>
+<hr>
+<h2>The People Questions</h2>
+<p><strong>Do you have people who can maintain it after it's built?</strong></p>
+<p>Building a proof of concept is relatively easy to contract out. Maintaining a production AI system — retraining as data drifts, monitoring for degradation, updating as the business process changes — requires people with specific skills and ongoing access.</p>
+<p>If you don't have those people, you're building something that will work for six months and then quietly degrade.</p>
+<p><strong>Do the people whose work is affected understand what's changing?</strong></p>
+<p>Change management for AI is underinvested in almost every implementation I've seen. The people who will work alongside an AI system — using its outputs, flagging its errors, escalating edge cases — need to understand what it does, what it doesn't do, and what their role is.</p>
+<p>Without that, you get one of two failure modes: people over-trust the AI and stop applying their own judgment, or people distrust it entirely and work around it.</p>
+<hr>
+<h2>The One Question That Matters Most</h2>
+<p>If I could only ask one question to assess AI readiness, it would be this: can you name a specific decision that this AI investment is designed to make faster, cheaper, or more accurate — and do you have a way to measure whether it has?</p>
+<p>If the answer is yes, the organisation probably has enough clarity to begin. If the answer is "it'll improve things generally," there's more thinking to do before the investment.</p>
+<hr>
+<p>None of this is intended to be discouraging about AI. The technology is real, the applications are real, and the value potential is real.</p>
+<p>But readiness isn't a checkbox. It's an honest assessment of whether you have the foundations — data, process, people — to make a specific AI application work in your specific context. The organisations that do that assessment carefully tend to get significantly more from their AI investments than the ones that don't.</p>
+</article>
+<div class="post-footer">
+  <div><a href="08-thinking-about-ai-strategy.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="10-rag-what-it-actually-is.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
