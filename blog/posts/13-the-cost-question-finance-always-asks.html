@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cost Question Finance Always Asks (And Why Data Teams Struggle to Answer It) — Mayur Gohel</title>
+  <meta name="description" content="The Cost Question Finance Always Asks — writing on data architecture by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Analytics</span>
+  <h1>The Cost Question Finance Always Asks (And Why Data Teams Struggle to Answer It)</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>There's a question that comes up in finance conversations more than any other, and in my experience, it's the one analytics teams are least equipped to answer well.</p>
+<p>The question is some version of: what does X actually cost us?</p>
+<p>Not revenue. Not headcount. Those numbers are usually available. The harder question is total cost — including the costs that don't show up neatly in a P&amp;L.</p>
+<hr>
+<h2>Why It's a Hard Question</h2>
+<p>Cost seems like it should be a straightforward data problem. You have expenses. You have a general ledger. What's the difficulty?</p>
+<p>The difficulty is allocation. Most cost accounting systems track where money is spent, not what it was spent on. A cloud infrastructure bill tells you what services you used, not which products or customers they served. A team's salary budget tells you what people cost, not which activities consumed their time.</p>
+<p>When a finance leader or a business unit head wants to understand fully-loaded product profitability — including the operational, infrastructure, and people costs allocated to that product — the answer usually requires combining data from systems that weren't designed to talk to each other and applying allocation logic that isn't agreed upon and often isn't documented.</p>
+<hr>
+<h2>The Allocation Problem</h2>
+<p>Allocation is where most cost analysis breaks down in my experience.</p>
+<p>You need to allocate shared infrastructure costs across products or customer segments. How you do that is a methodological choice — by usage, by revenue, by headcount, by some custom formula — and different choices produce meaningfully different results.</p>
+<p>The choice of allocation method is often not a data decision. It's a finance decision, sometimes an organisational politics decision. But data teams often end up implicitly making that decision because nobody else has formally specified it.</p>
+<p>When the resulting numbers come back and finance disagrees with the methodology, the data team has to go back and rebuild with a different approach. That iteration cycle is expensive and frustrating, and it happens because the requirements weren't precise enough at the start.</p>
+<hr>
+<h2>What I've Learned to Do Differently</h2>
+<p>The most useful thing I've done when approaching cost analytics work is to have an explicit methodology conversation before writing a line of code.</p>
+<p>What costs are in scope? What allocation method do we use for shared costs? How do we handle costs that can't be allocated to a specific product or customer? What's the fiscal period definition?</p>
+<p>These questions sound basic, but they often haven't been answered. And getting them answered upfront prevents the cycle of "this number doesn't match what I expect" that derails so many cost analysis projects.</p>
+<p>The second thing I've learned: document the methodology in the report. Not buried in a data dictionary, but visible to the reader. When someone looks at a fully-loaded cost figure and wants to know how it was calculated, they should be able to find that answer without asking the data team.</p>
+<hr>
+<h2>The Tools Question</h2>
+<p>I've seen cost analytics done in spreadsheets, in BI tools, and in purpose-built cost management platforms. The right tool depends on complexity and audience.</p>
+<p>For organisations with relatively simple cost structures, a well-designed BI dashboard built on a cost model in the data warehouse can answer most questions. It's maintainable, it's auditable, and it integrates with the rest of the organisation's reporting.</p>
+<p>For organisations with complex cost structures — shared infrastructure at scale, internal transfer pricing between entities, activity-based costing — the requirements exceed what a BI tool handles gracefully. The data model becomes complex enough that you need dedicated cost management tooling or a team with deep cost accounting knowledge building the model.</p>
+<p>The mistake I see most often is trying to solve a complex cost problem with a simple BI tool and ending up with a model that's hard to maintain and impossible for anyone but the original builder to understand.</p>
+<hr>
+<h2>Why This Matters Beyond Finance</h2>
+<p>Good cost visibility isn't just a finance function requirement. It's the foundation for a lot of strategic decisions.</p>
+<p>Which products should we invest in and which should we wind down? That question requires knowing which products are genuinely profitable, not just which generate the most revenue.</p>
+<p>Which customers are most valuable? Customer lifetime value looks very different when you can see fully-loaded service costs alongside revenue.</p>
+<p>Should we build or buy? That decision requires accurate total cost of ownership, not just the licence or build cost.</p>
+<p>The data infrastructure to answer these questions isn't glamorous. It involves a lot of work in cost accounting methodology, data integration, and allocation logic. But it's the kind of work that directly influences decisions that matter.</p>
+<p>That's why I've come to think of cost analytics as one of the highest-value areas of data work — and one of the most underinvested.</p>
+</article>
+<div class="post-footer">
+  <div><a href="12-microsoft-fabric-first-impressions.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="14-how-bad-data-hides.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
