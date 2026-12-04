@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dashboard Problem Nobody Talks About — Mayur Gohel</title>
+  <meta name="description" content="The Dashboard Problem Nobody Talks About — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Analytics</span>
+  <h1>The Dashboard Problem Nobody Talks About</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>I've built a lot of dashboards over the years. I've also sat in meetings where dashboards were on the screen and decisions were still being made the old way — by gut feel, by whoever spoke most confidently, by what had always been done.</p>
+<p>For a long time, I thought the problem was the data. If we just had cleaner numbers, more granular data, faster refresh rates — then people would use it properly.</p>
+<p>I don't think that anymore.</p>
+<hr>
+<h2>The Gap Between Information and Decision</h2>
+<p>Here's what I've observed: most organisations have more data than they use. The constraint isn't information availability. It's information usability — the ability to get from "here's what the data says" to "here's what we should do."</p>
+<p>That gap exists for a few reasons.</p>
+<p>The dashboard shows what happened. It rarely explains why. And humans making decisions usually need the why before they're willing to act. So they look at the dashboard, see a number they don't like, and then spend the next hour in conversation trying to construct an explanation from memory and intuition. The dashboard becomes the starting point for a conversation rather than the input to a decision.</p>
+<p>That's not entirely wrong — context matters, and dashboards can't encode everything. But it means the dashboard has less influence over the actual decision than the people building it usually assume.</p>
+<hr>
+<h2>The Metric Proliferation Problem</h2>
+<p>The other pattern I keep seeing is too many metrics. Someone decides the team needs visibility, so they build a dashboard with thirty KPIs. Everyone agrees it's comprehensive. Nobody looks at it regularly.</p>
+<p>The dashboards I've seen genuinely influence decisions have three to five numbers that people care about deeply. Not because they're the only important things, but because focus creates accountability. When you have thirty metrics, you can always find one that looks acceptable. When you have four, there's nowhere to hide.</p>
+<p>Getting an organisation to agree on four metrics is politically hard. It requires someone to say "this matters more than that," which is uncomfortable. It's much easier to add another metric than to remove one.</p>
+<p>That's why most dashboards keep growing. And why they keep getting less useful.</p>
+<hr>
+<h2>What I Think Actually Works</h2>
+<p>The most effective reporting I've been part of had a few things in common.</p>
+<p>It was designed backwards from a decision. Someone identified a decision that was being made regularly — a resource allocation, a pricing call, a product prioritisation — and then we worked out what data would make that decision better. The reporting was the output of that process, not the starting point.</p>
+<p>It had a clear owner. One person who was responsible for the numbers being right and who could explain any significant movement. Not "the data team owns it" but a named individual in the business.</p>
+<p>It was reviewed on a cadence, not on demand. Regular reviews force attention and create accountability. On-demand dashboards get checked when people are already in a conversation — which means they're confirming opinions rather than informing them.</p>
+<hr>
+<h2>The Honest Admission</h2>
+<p>I want to be honest about something: I've built dashboards that weren't used the way they were intended. Sometimes because the data wasn't quite right. Sometimes because I didn't understand the decision well enough when I designed the reporting.</p>
+<p>The mistake I made most often early in my career was treating dashboard design as a data problem. Getting the right data, transforming it correctly, visualising it clearly. That's necessary but not sufficient.</p>
+<p>The harder work is understanding how decisions actually get made in the organisation — who has influence, what they trust, what they're trying to accomplish — and designing reporting that fits into that reality rather than the ideal version of how decisions should work.</p>
+<p>That's partly an organisational problem, partly a communication problem, and only partly a data problem. The earlier you accept that, the more useful your reporting will actually be.</p>
+</article>
+<div class="post-footer">
+  <div><a href="03-what-i-actually-think-about-data-governance.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="05-what-breaks-data-pipelines.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
