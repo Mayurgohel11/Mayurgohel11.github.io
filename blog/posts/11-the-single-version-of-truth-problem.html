@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why “Single Version of the Truth” Is Harder Than It Sounds — Mayur Gohel</title>
+  <meta name="description" content="Why Single Version of the Truth Is Harder Than It Sounds — writing on data architecture by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Data Governance</span>
+  <h1>Why “Single Version of the Truth” Is Harder Than It Sounds</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>Every organisation I've worked with has aspired to a single version of the truth. A central place where the numbers are authoritative and everyone trusts them.</p>
+<p>Very few have actually achieved it. Here's why I think that is, and what actually helps.</p>
+<hr>
+<h2>The Meeting Where Three Numbers Appear</h2>
+<p>I've sat in a lot of meetings where a business question gets asked — revenue for the quarter, customer count, pipeline value — and three different people produce three different answers from three different sources.</p>
+<p>The meeting then pivots to figuring out which number is right. Often that question doesn't get resolved in the meeting. Sometimes it doesn't get resolved at all.</p>
+<p>This isn't a data quality problem exactly. It's a data definition problem. Each of those three people is calculating the right answer to a slightly different version of the question, with a slightly different definition baked in.</p>
+<p>What counts as "revenue"? Does it include recognised revenue only, or billed revenue, or contracted revenue? For the current fiscal quarter or the calendar quarter? Including returns that haven't been processed yet, or excluding them?</p>
+<p>Each of these choices produces a different number. Each choice might be the right one depending on what the number is for. The problem isn't that people are using bad data — it's that they're answering different questions without realising it.</p>
+<hr>
+<h2>Why Central Definitions Are Hard to Establish</h2>
+<p>The obvious solution is to agree on definitions centrally and enforce them. Create a data dictionary. Establish what "revenue" means officially. Make sure everyone uses that definition.</p>
+<p>This works reasonably well in contexts where the concept is stable and the purpose is uniform. For something like headcount or units sold, you can usually get to a shared definition that most use cases can live with.</p>
+<p>It works much less well for concepts that are inherently contextual. Finance's definition of a customer might need to include all accounts ever invoiced. Sales' definition might need to include only accounts with active contracts. Neither is wrong — they're right for different purposes.</p>
+<p>Forcing a single definition often produces one of two outcomes: either the definition is so narrow it only works for one team, or it's so broad it's not actually useful for anyone.</p>
+<hr>
+<h2>What I Think Actually Helps</h2>
+<p>I've started thinking about this less as a "single version of truth" problem and more as a "shared definitions with documented variants" problem.</p>
+<p>The goal isn't one number for every concept. The goal is for everyone to know which version of the concept they're using and why, and for those versions to be explicitly defined rather than implicitly assumed.</p>
+<p>That means a few specific things in practice.</p>
+<p><strong>A data catalogue that documents variants.</strong> Not just the official definition, but the documented variants — why they exist, what they're used for, where they're calculated. When someone asks "which customer count is right," the answer is "depends on what you're measuring — here are the four definitions we use and when to use each."</p>
+<p><strong>Agreed primary definitions for cross-functional reporting.</strong> When numbers need to be compared across teams or presented to leadership, there needs to be an agreed version. This is where the governance work matters — not enforcing one definition everywhere, but establishing which definition is used when everyone is in the same room.</p>
+<p><strong>Traceability.</strong> The ability to follow a number back to its source — which query produced it, from which table, with which filters applied. Without traceability, reconciling discrepancies requires detective work. With it, it's usually a ten-minute conversation.</p>
+<hr>
+<h2>The Cultural Bit</h2>
+<p>One thing I want to name: the "three numbers in a meeting" problem is partly a data problem and partly a trust problem.</p>
+<p>When people bring their own numbers to meetings, it's often because they've been burned before by numbers from a central source that turned out to be wrong for their context. They learned to calculate their own version as a defensive measure.</p>
+<p>Building genuine trust in shared data requires a track record of being right, being transparent when things are wrong, and being responsive when someone surfaces an issue. That track record takes time to build and is easy to lose.</p>
+<p>The technical work of data standardisation and the cultural work of building trust have to happen together. Focus on only one of them and the other tends to undermine it.</p>
+<hr>
+<p>Single version of the truth is the right goal. The path to it is messier than the phrase implies, and shorter when you stop treating it as a purely technical problem.</p>
+</article>
+<div class="post-footer">
+  <div><a href="10-rag-what-it-actually-is.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="12-microsoft-fabric-first-impressions.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
