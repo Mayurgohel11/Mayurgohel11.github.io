@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Working With AI When Your Data Isn’t Perfect (Mine Never Is) — Mayur Gohel</title>
+  <meta name="description" content="Working With AI When Your Data Isn’t Perfect — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">AI &amp; Engineering</span>
+  <h1>Working With AI When Your Data Isn’t Perfect (Mine Never Is)</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>The standard advice about AI and data quality is some version of "clean your data first." I understand why that advice exists. It's also not how most of us actually work.</p>
+<p>In fifteen years, I've never had a data environment I'd describe as clean. I've had environments that were good enough for the use case at hand, and environments that weren't. The question that's actually useful to ask isn't "is my data clean" but "is my data good enough for what I'm trying to do with AI, and how do I know?"</p>
+<hr>
+<h2>What I Mean by Imperfect Data</h2>
+<p>When I say imperfect, I mean the full range of things that make real enterprise data difficult to work with. Missing values in fields that the model might need. Inconsistent formatting across sources — the same customer represented three different ways depending on which system they came through. Historical data that was accurate when it was recorded but reflects business logic that no longer applies. Columns with names that mean different things to different teams.</p>
+<p>None of this is unusual. Most organisations I've worked with have all of this, in varying degrees of severity.</p>
+<hr>
+<h2>What AI Actually Needs vs What We Think It Needs</h2>
+<p>There's a spectrum here. At one end, some AI applications are extremely sensitive to data quality — a machine learning model predicting customer churn will produce unreliable outputs if the training data has significant gaps or inconsistencies in the features it relies on. At the other end, a large language model summarising a document is relatively robust to things like inconsistent date formats in the underlying records.</p>
+<p>The mistake I see organisations make is treating "AI" as monolithic. They say "we need clean data before we can use AI" without distinguishing between the use cases that genuinely require high-quality structured data and the ones that are quite tolerant of imperfection.</p>
+<p>The practical question is: for the specific thing I'm trying to do, which data quality issues actually matter, and which ones don't?</p>
+<hr>
+<h2>What I've Done in Practice</h2>
+<p>When I've worked on AI projects against imperfect data, the approach I've found most useful is to characterise the data before committing to an architecture.</p>
+<p>That means running profiling across the data the AI will use — null rates, value distributions, referential integrity, record counts over time. Not to fix everything, but to understand what you're working with and make explicit decisions about what to handle and what to accept as a limitation.</p>
+<p>Some quality issues you can address before the AI sees the data. Others you can handle in how you structure the prompts or the retrieval. And some you just have to document as known limitations — the AI output will be imperfect in these specific ways, here's why, here's what that means for how outputs should be used.</p>
+<p>That honesty is actually more useful than a promise of perfect results. People who understand the limitations use AI outputs more appropriately than people who've been told the system is reliable without qualification.</p>
+<hr>
+<h2>The RAG Situation</h2>
+<p>I want to say something specific about retrieval-augmented generation, because it's the AI architecture I've worked with most in an enterprise context.</p>
+<p>RAG systems pull relevant documents or data chunks into the context window before generating a response. The quality of the retrieval directly affects the quality of the generation — garbage in, garbage out applies here as clearly as anywhere.</p>
+<p>But what matters for retrieval quality isn't the same as what matters for traditional data quality. A document with inconsistent date formatting might retrieval-rank just fine. A document with outdated information will retrieve fine and produce a confidently wrong answer. The quality issues that hurt RAG systems most are ones about currency, relevance, and coverage — not about format and consistency.</p>
+<p>That shifts the data quality work you need to do before building a RAG system. It's less about cleaning and more about curation — making sure the knowledge base contains what you want the system to know, doesn't contain what you don't, and that the most important content is findable.</p>
+<hr>
+<h2>The Practical Takeaway</h2>
+<p>Don't let imperfect data be a reason to delay AI work indefinitely. Do let it be a reason to scope AI projects carefully — start with use cases where your data is good enough, understand what that means for each one, and be explicit with stakeholders about where the limitations are.</p>
+<p>Perfect data has never been a precondition for useful work. It's not a precondition for useful AI either.</p>
+</article>
+<div class="post-footer">
+  <div><a href="05-what-breaks-data-pipelines.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="07-cloud-data-warehouse-tradeoffs.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
