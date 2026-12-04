@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Experience With Microsoft Fabric So Far — Mayur Gohel</title>
+  <meta name="description" content="My Experience With Microsoft Fabric So Far — writing on data architecture by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Microsoft Fabric</span>
+  <h1>My Experience With Microsoft Fabric So Far</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>I've been working with Microsoft Fabric on a production implementation for a while now. These are my honest impressions — what I've found useful, what's been harder than I expected, and where I think the platform is headed.</p>
+<hr>
+<h2>Why We Moved Toward Fabric</h2>
+<p>The context matters here. The environment I work in already runs heavily on Azure — Azure Data Factory for orchestration, Azure Data Lake for storage, Synapse for analytics. The existing stack was functional but sprawled. Too many services, too many connection points, too much context-switching between tools.</p>
+<p>Fabric's pitch — one platform, unified metadata, everything in one place — was directly relevant to our actual pain points. That made it easier to build a business case than it would be for a team on a different stack.</p>
+<hr>
+<h2>What's Actually Unified and What Isn't</h2>
+<p>The marketing for Fabric presents it as a fully unified platform. The reality, in my experience, is that it's unified in some meaningful ways and still fragmented in others.</p>
+<p>What genuinely is unified: the OneLake storage layer, the capacity model (one SKU covers all workloads), and the integration between Power BI and the Lakehouse. If you're building a reporting layer on top of a Lakehouse, the experience is significantly more integrated than what you got with Synapse and Power BI separate.</p>
+<p>What's still more loosely integrated: the data engineering experience (Notebooks, Spark) and the data factory/pipeline experience feel like distinct products that share a UI rather than a truly unified authoring experience. This is improving in each release, but it's worth calibrating expectations.</p>
+<hr>
+<h2>The OneLake Model Is Genuinely Useful</h2>
+<p>The architectural decision to put everything in OneLake — one data lake per tenant, with virtual paths across different workspaces — solves a real problem that I've struggled with before.</p>
+<p>In the old world, each team had its own storage account, its own access patterns, its own cost centre. Data sharing across teams meant copying data or setting up complex cross-service access. OneLake means data lives in one place, with workspace-level permissions controlling access, and no copying required.</p>
+<p>In practice, this has simplified our architecture meaningfully. The data fabric metaphor is real here — data genuinely is more accessible across the organisation than it was with separate data stores.</p>
+<hr>
+<h2>Where I've Hit Friction</h2>
+<p><strong>Spark compute management.</strong> Fabric's Spark pools behave differently from Azure Databricks, which is what our team was most familiar with. The job scheduling, the session lifecycle, the dependency management — it took time to recalibrate intuitions from one platform to the other.</p>
+<p><strong>Pipeline monitoring.</strong> The monitoring experience for Data Factory pipelines within Fabric is functional but not rich. For complex pipelines with many activities, diagnosing a failure requires more investigation than I'd like. I expect this to improve over time, but it's a current friction point.</p>
+<p><strong>Pricing model clarity.</strong> The capacity unit (CU) model is flexible, but understanding what different operations cost and how to right-size your capacity for different workload patterns requires more experimentation than it should. The documentation has improved, but operational cost visibility is still an area where I'd like more built-in tooling.</p>
+<hr>
+<h2>The Migration Question</h2>
+<p>If you're currently on Azure Synapse, the migration question is real. There's no automatic lift-and-shift — you're redesigning pipelines and data models for a new environment, not just moving configuration files.</p>
+<p>That said, I think the migration is worth it for most Azure-centric data teams. The end state is a more coherent architecture with less operational overhead. Getting there requires investment, and you should plan for it honestly rather than assuming it's a simple port.</p>
+<hr>
+<h2>What I'd Tell Someone Starting Now</h2>
+<p>If you're evaluating Fabric, I'd recommend spending time with the Lakehouse model first — that's where the platform is most mature and where the integration benefits are most tangible.</p>
+<p>Build a proof of concept with real data from your environment, not the sample datasets. You'll learn more about where Fabric fits your stack from two weeks of real work than from a month of reading documentation.</p>
+<p>And plan for the learning curve on the operational side. The platform is capable; running it well requires building familiarity that takes time to accumulate.</p>
+<hr>
+<p>Overall: Fabric is a serious platform that is maturing quickly. The unified vision is real, even if the execution isn't uniform across all workloads yet. For teams already in the Azure ecosystem, it's worth serious evaluation.</p>
+</article>
+<div class="post-footer">
+  <div><a href="11-the-single-version-of-truth-problem.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="13-the-cost-question-finance-always-asks.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
