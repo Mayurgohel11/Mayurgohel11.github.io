@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Cloud Data Warehouse Tradeoffs Nobody Told Me About — Mayur Gohel</title>
+  <meta name="description" content="The Cloud Data Warehouse Tradeoffs Nobody Told Me About — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Architecture</span>
+  <h1>The Cloud Data Warehouse Tradeoffs Nobody Told Me About</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>When I first worked on a cloud data warehouse implementation, I was genuinely excited. The problems we were solving — storage constraints, long query times, inflexible schema — were real, and cloud warehousing solved them.</p>
+<p>What I didn't fully appreciate was what we were trading into.</p>
+<hr>
+<h2>The Cost Problem Is Harder Than It Looks</h2>
+<p>On-premise infrastructure has predictable costs. You buy hardware, you depreciate it, you know what it costs to run. It's not glamorous, but the cost model is legible.</p>
+<p>Cloud data warehouses work differently. You pay for compute and storage separately, and costs scale with usage. That sounds great until usage grows in ways you didn't anticipate.</p>
+<p>I've seen cloud warehouse bills double in a quarter because a new team started running exploratory queries at scale. I've seen costs spike because a job that was expected to run in ten minutes started running in two hours due to a data volume change. I've seen storage costs creep up silently as datasets grew and nobody reviewed retention policies.</p>
+<p>The technical solution — query optimisation, cost controls, budget alerts — exists. But it requires ongoing attention in a way that on-premise hardware didn't. Someone has to own cloud cost management as a real responsibility, not an afterthought.</p>
+<hr>
+<h2>Governance Gets More Complicated, Not Less</h2>
+<p>One of the promises of cloud data warehousing is that more people can access more data more easily. That's true. It's also the source of some new governance challenges.</p>
+<p>When data is easy to query, teams start building their own views, their own transformations, their own "slightly adjusted" versions of shared metrics. Slowly, the organisation accumulates multiple versions of the same data with slightly different logic. The warehouse becomes a source of inconsistency rather than a source of truth.</p>
+<p>This is the problem that good data governance should prevent. But governance programmes often lag behind adoption — teams are querying data for months before anyone has formalised what the definitions should be.</p>
+<p>The cloud warehouse didn't create this problem. But it accelerates it, because the barrier to creating a new derived dataset is so low.</p>
+<hr>
+<h2>The Performance Expectations Are Different</h2>
+<p>Cloud data warehouses are fast. They're also architectured in ways that mean performance depends on how you use them.</p>
+<p>Columnar storage, MPP architecture, partition pruning — these things matter a lot to query performance, and they require data modellers and engineers to understand them well enough to design schemas that benefit from them.</p>
+<p>I've seen organisations migrate to cloud warehouses and then be surprised when their poorly-modelled data produces slow queries. The warehouse is capable of fast performance; it doesn't automatically produce it. You still need people who understand data modelling, even if the warehouse handles distribution and parallelism for you.</p>
+<hr>
+<h2>What I'd Do Differently</h2>
+<p>If I were setting up a cloud data warehouse implementation now, I'd invest earlier in a few things.</p>
+<p>A data classification policy. Not every dataset should live in the warehouse. Understanding what data needs to be in the hot analytical layer versus archived cold storage versus not retained at all saves significant cost over time.</p>
+<p>A query review process during early adoption. Not to gatekeep access, but to catch inefficient patterns before they become habits. A query that costs ten times more than it needs to, run by fifty users, is a significant cost problem.</p>
+<p>A clear owner for the warehouse as a platform. Someone who monitors costs, reviews usage patterns, understands capacity, and can make decisions about how the platform evolves. Without that, the warehouse becomes infrastructure that everyone uses and nobody is accountable for.</p>
+<hr>
+<p>None of these are arguments against cloud data warehouses. They're genuinely powerful tools and I work with them regularly. But I think the industry has sometimes oversold the simplicity and undersold the operational maturity required to run them well.</p>
+<p>Understanding the tradeoffs going in doesn't make the technology less useful. It just means you're prepared for the reality rather than the demo.</p>
+</article>
+<div class="post-footer">
+  <div><a href="06-ai-and-data-quality.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="08-thinking-about-ai-strategy.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
