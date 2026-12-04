@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Mayur Gohel</title>
+  <meta name="description" content="Writing on data architecture, engineering, AI readiness, and lessons from 15+ years building data platforms." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #0EA5A4;
+      --accent-soft: #E6F7F6;
+      --bg: #0B1220;
+      --card: #111A2E;
+      --card2: #162035;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --line: #1E2D45;
+      --text: #CBD5E1;
+      --tag-bg: rgba(14,165,164,0.12);
+      --max: 1120px;
+      --radius: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11,18,32,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: var(--max); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; letter-spacing: -0.3px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
+    .hero {
+      max-width: var(--max); margin: 0 auto;
+      padding: 72px 24px 56px;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--tag-bg); border: 1px solid rgba(14,165,164,0.25);
+      color: var(--accent); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px; margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(32px,5vw,52px); font-weight: 800; color: var(--ink); line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 560px; line-height: 1.7; }
+
+    .grid-wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    @media(max-width:900px) { .grid { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:580px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex; flex-direction: column;
+      transition: border-color .2s, transform .2s, box-shadow .2s;
+      text-decoration: none;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(14,165,164,0.12);
+    }
+    .card-tag {
+      display: inline-block;
+      background: var(--tag-bg); color: var(--accent);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 100px; margin-bottom: 14px;
+      border: 1px solid rgba(14,165,164,0.2);
+    }
+    .card h2 { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.4; margin-bottom: 10px; }
+    .card p { font-size: 13.5px; color: var(--muted); line-height: 1.65; flex: 1; }
+    .card-read {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--accent); font-size: 13px; font-weight: 600;
+      margin-top: 20px;
+    }
+    .card-read::after { content: '→'; transition: transform .2s; }
+    .card:hover .card-read::after { transform: translateX(4px); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a>
+    <ul class="nav-links">
+      <li><a href="https://mayurgohel11.github.io/#about">About</a></li>
+      <li><a href="https://mayurgohel11.github.io/#work">Work</a></li>
+      <li><a href="https://mayurgohel11.github.io/#experience">Experience</a></li>
+      <li><a href="/blog/" class="active">Blog</a></li>
+      <li><a href="https://mayurgohel11.github.io/#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">Writing</div>
+  <h1>Thoughts on data,<br>architecture &amp; AI</h1>
+  <p>Lessons from 15+ years building enterprise data platforms — what works, what doesn't, and what I'd do differently.</p>
+</section>
+
+<div class="grid-wrap">
+  <div class="grid">
+
+    <a href="posts/01-why-data-projects-stall.html" class="card">
+      <span class="card-tag">Data Strategy</span>
+      <h2>Why Data Projects Stall — And What I've Learned From Being Inside Them</h2>
+      <p>The causes are rarely technical. After 15 years I've learned the real reasons projects lose momentum — and what to do differently from day one.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/02-lessons-from-data-migrations.html" class="card">
+      <span class="card-tag">Data Migration</span>
+      <h2>What Three Data Migrations Taught Me About Risk</h2>
+      <p>Each migration taught me something the previous one didn't. The common thread: data has history, context, and dependencies that scope documents never capture.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/03-what-i-actually-think-about-data-governance.html" class="card">
+      <span class="card-tag">Data Governance</span>
+      <h2>What I Actually Think About Data Governance</h2>
+      <p>Governance gets a bad reputation when it's framed around control. The programmes I've seen work are framed around a different question entirely.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/04-the-dashboard-problem.html" class="card">
+      <span class="card-tag">Analytics</span>
+      <h2>The Dashboard Problem Nobody Talks About</h2>
+      <p>I've built dashboards that weren't used the way I intended. The gap between information and decision is wider than most data teams assume.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/05-what-breaks-data-pipelines.html" class="card">
+      <span class="card-tag">Data Engineering</span>
+      <h2>What Actually Breaks Data Pipelines (It's Rarely the Pipeline)</h2>
+      <p>When a pipeline fails, the pipeline is usually the last place to look. Here's what I've actually found at the root of most failures.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/06-ai-and-data-quality.html" class="card">
+      <span class="card-tag">AI &amp; Engineering</span>
+      <h2>Working With AI When Your Data Isn't Perfect (Mine Never Is)</h2>
+      <p>The "clean your data first" advice is right in theory. In practice, here's how I've worked with AI against real, imperfect data.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/07-cloud-data-warehouse-tradeoffs.html" class="card">
+      <span class="card-tag">Architecture</span>
+      <h2>The Cloud Data Warehouse Tradeoffs Nobody Told Me About</h2>
+      <p>Cloud warehousing solved real problems I had. It also introduced new ones I wasn't fully prepared for. Here's the honest picture.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/08-thinking-about-ai-strategy.html" class="card">
+      <span class="card-tag">AI Strategy</span>
+      <h2>How I Think About AI Strategy Now (Versus How I Thought About It Two Years Ago)</h2>
+      <p>My thinking has shifted from use case lists to something more fundamental. Here's what changed and why it matters.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/09-ai-readiness-honest-checklist.html" class="card">
+      <span class="card-tag">AI Readiness</span>
+      <h2>An Honest Checklist for AI Readiness (Based on What I've Actually Seen)</h2>
+      <p>Not a vendor framework. These are the questions I'd actually ask to assess whether an organisation is ready to get value from AI.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/10-rag-what-it-actually-is.html" class="card">
+      <span class="card-tag">AI Engineering</span>
+      <h2>RAG: What It Actually Is and When It's Worth Building</h2>
+      <p>RAG demos well and can break down in production. Here's what it actually takes to build a retrieval-augmented system that works reliably.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/11-the-single-version-of-truth-problem.html" class="card">
+      <span class="card-tag">Data Governance</span>
+      <h2>Why "Single Version of the Truth" Is Harder Than It Sounds</h2>
+      <p>Every organisation aspires to it. Very few achieve it. Here's what I've learned about why — and what actually helps.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/12-microsoft-fabric-first-impressions.html" class="card">
+      <span class="card-tag">Microsoft Fabric</span>
+      <h2>My Experience With Microsoft Fabric So Far</h2>
+      <p>Honest impressions from a production implementation — what's genuinely unified, where I've hit friction, and what I'd tell someone starting now.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/13-the-cost-question-finance-always-asks.html" class="card">
+      <span class="card-tag">Analytics</span>
+      <h2>The Cost Question Finance Always Asks (And Why Data Teams Struggle to Answer It)</h2>
+      <p>Fully-loaded cost visibility is one of the highest-value areas of data work — and one of the most underinvested. Here's why.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/14-how-bad-data-hides.html" class="card">
+      <span class="card-tag">Data Quality</span>
+      <h2>How Bad Data Hides — And How I've Learned to Find It</h2>
+      <p>The dangerous data quality problems are the ones that don't announce themselves. Here's what I look for and how I look for it.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+    <a href="posts/15-asking-better-questions-of-data.html" class="card">
+      <span class="card-tag">Data Strategy</span>
+      <h2>The Most Valuable Data Skill I've Developed Isn't Technical</h2>
+      <p>After 15 years, the skill that's made the most difference isn't a tool or a technique. It's the ability to ask better questions before building anything.</p>
+      <span class="card-read">Read article</span>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  <p><a href="https://mayurgohel11.github.io">← Back to portfolio</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p>
+</footer>
+
+</body>
+</html>
