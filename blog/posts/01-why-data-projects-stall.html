@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why Data Projects Stall — And What I've Learned From Being Inside Them — Mayur Gohel</title>
+  <meta name="description" content="Why Data Projects Stall — And What I've Learned From Being Inside Them — writing on data architecture and engineering by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --card: #111A2E; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; --radius: 16px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; letter-spacing: -0.3px; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    .nav-back::before { content: '←'; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+    .post-byline span::before { content: '·'; margin-right: 12px; }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; letter-spacing: -0.3px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a>
+    <a href="../index.html" class="nav-back">All posts</a>
+  </div>
+</nav>
+<header class="post-header">
+  <span class="post-tag">Data Strategy</span>
+  <h1>Why Data Projects Stall — And What I've Learned From Being Inside Them</h1>
+  <div class="post-byline">Mayur Gohel <span>Data Architect</span></div>
+</header>
+<article class="post-body">
+<p>After fifteen years working in data, I've watched a lot of data projects lose momentum. Some stalled at the pilot stage. Some made it to production and then quietly died. A few never really got started — they just consumed planning cycles until the budget ran out.</p>
+<p>The interesting thing is that the causes were rarely technical.</p>
+<hr>
+<h2>It Usually Starts With the Wrong Question</h2>
+<p>The projects I've seen struggle earliest were the ones that started with a tool decision rather than a problem statement. Someone had seen a demo, or read a case study, or sat through a vendor presentation. By the time the project was scoped, the architecture was already assumed.</p>
+<p>When you start with the tool, you end up retrofitting the problem to fit the solution. The data work becomes justification for a decision already made.</p>
+<p>The healthiest projects I've been part of started with a business question someone actually cared about. Not "we need a data warehouse" but "we need to know which product lines are genuinely profitable after fulfilment costs." That specificity changes everything — it tells you what data you actually need, what good looks like, and when you're done.</p>
+<hr>
+<h2>Ownership Gets Complicated Fast</h2>
+<p>In every struggling data project I've seen, there was a point where ownership became unclear. Data engineering owned the pipeline. Analytics owned the reporting. The business owned the requirements. But nobody owned the outcome.</p>
+<p>I've been in that situation. You build exactly what was asked for, it ships, and then the business comes back six months later wondering why the numbers still don't tell them what they need. The gap between "we built what you asked for" and "you got what you needed" is where most data projects go wrong.</p>
+<p>The fix isn't a process change. It's someone in the room who is accountable end-to-end — from raw data to business decision — and who stays accountable after launch.</p>
+<hr>
+<h2>Timelines Are Usually Fantasy</h2>
+<p>Data project timelines are almost always optimistic. This isn't because people are bad at estimation. It's because the unknowns in data work are genuinely hard to surface upfront.</p>
+<p>You don't know the state of the source data until you're in it. You don't know how many edge cases exist in the business logic until you try to code it. You don't know how long stakeholder sign-off takes until it's blocking you.</p>
+<p>What I've started doing — and what I'd recommend — is treating the first phase of any data project as a discovery spike. Two to three weeks of deliberately getting into the data, talking to the people who own it, and understanding what "clean" actually means in this context. That spike usually saves months of rework later.</p>
+<hr>
+<h2>The Metric Problem</h2>
+<p>A lot of data projects don't have a clear definition of success. They aim to "improve reporting" or "enable data-driven decisions" — which sounds right but doesn't tell you anything concrete.</p>
+<p>If you can't describe what a successful project looks like six months after it launches, in terms a business person would care about, it's worth pausing before you build anything.</p>
+<p>The projects I've seen deliver real value had one or two specific decisions they were designed to improve. That focus shapes everything — data model, reporting layer, stakeholder engagement, the lot.</p>
+<hr>
+<h2>What I'd Do Differently</h2>
+<p>If I were starting a data project from scratch today, I'd spend the first two weeks not writing a line of code. I'd be in conversations with the people who make decisions based on data — not to gather requirements, but to understand what they actually do when they don't have good data. What do they estimate? What do they avoid deciding? What do they argue about in meetings?</p>
+<p>That's the real requirements document. Everything else is architecture.</p>
+<hr>
+<p>Data work is hard — not because the technology is complicated, but because getting humans and data to tell the same story at the same time is genuinely difficult. The projects that do it well usually have someone who understands both sides, and who stays in the room for the whole thing.</p>
+<p>That's the job I find interesting.</p>
+</article>
+<div class="post-footer">
+  <div></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="02-lessons-from-data-migrations.html">Next →</a></div>
+</div>
+<footer>
+  <p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p>
+</footer>
+</body>
+</html>
