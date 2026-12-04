@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Bad Data Hides — And How I’ve Learned to Find It — Mayur Gohel</title>
+  <meta name="description" content="How Bad Data Hides — And How I've Learned to Find It — writing on data quality by Mayur Gohel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --accent: #0EA5A4; --bg: #0B1220; --ink: #F8FAFC; --muted: #94A3B8; --line: #1E2D45; --text: #CBD5E1; --tag-bg: rgba(14,165,164,0.12); --max: 720px; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(11,18,32,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 24px; }
+    .nav-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .nav-logo { font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-back { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; }
+    .nav-back::before { content: '← '; }
+    .post-header { max-width: var(--max); margin: 0 auto; padding: 60px 24px 40px; }
+    .post-tag { display: inline-block; background: var(--tag-bg); color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 3px 10px; border-radius: 100px; margin-bottom: 20px; border: 1px solid rgba(14,165,164,0.2); }
+    .post-header h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; color: var(--ink); line-height: 1.15; margin-bottom: 20px; }
+    .post-byline { font-size: 13px; color: var(--muted); }
+    .post-body { max-width: var(--max); margin: 0 auto; padding: 0 24px 100px; }
+    .post-body h2 { font-size: 20px; font-weight: 700; color: var(--ink); margin: 48px 0 16px; }
+    .post-body p { font-size: 16px; color: var(--text); line-height: 1.8; margin-bottom: 20px; }
+    .post-body hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
+    .post-body strong { color: var(--ink); font-weight: 600; }
+    .post-footer { max-width: var(--max); margin: 0 auto; padding: 40px 24px 60px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .post-footer a { color: var(--accent); text-decoration: none; font-size: 14px; font-weight: 600; }
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<nav><div class="nav-inner"><a href="https://mayurgohel11.github.io" class="nav-logo">Mayur<span>.</span>Gohel</a><a href="../index.html" class="nav-back">All posts</a></div></nav>
+<header class="post-header">
+  <span class="post-tag">Data Quality</span>
+  <h1>How Bad Data Hides — And How I’ve Learned to Find It</h1>
+  <div class="post-byline">Mayur Gohel · Data Architect</div>
+</header>
+<article class="post-body">
+<p>The data quality problems that cause the most damage are rarely the obvious ones. A pipeline that fails visibly gets fixed. A report that produces clearly wrong numbers gets investigated. These are problems that announce themselves.</p>
+<p>The dangerous problems are the ones that don't. The data that looks clean, runs fine, produces numbers that seem reasonable — and is quietly wrong in a way that affects decisions for months before anyone notices.</p>
+<hr>
+<h2>The Silent Failure Modes</h2>
+<p><strong>Drift.</strong> A metric that was correct last quarter is calculated differently this quarter because a source system changed how it populates a field, or because a business process changed and nobody updated the data model. The metric still runs. The numbers still appear. But what you're measuring now isn't quite what you were measuring before.</p>
+<p>Drift is especially insidious in time-series analysis. If you're comparing this quarter to the same quarter last year, and the definition of your core metric changed between those points, your comparison is measuring the wrong thing. And because the numbers are plausible, it's hard to know something's wrong without domain knowledge or historical context.</p>
+<p><strong>Referential integrity failures.</strong> Records in one table that reference records that no longer exist in another table, or that never existed. These can produce unexplained gaps in reports — not errors, just missing coverage. The absence of data doesn't trigger an alert the way incorrect data sometimes does.</p>
+<p><strong>Sampling bias in validation.</strong> Testing data quality on a sample is common and often unavoidable. But samples that miss edge cases can give false confidence. I've seen data quality checks pass on a 10% sample that would have failed if the check included a specific date range, geographic region, or customer segment that happened not to appear in the sample.</p>
+<p><strong>Timezone and date boundary issues.</strong> This one is almost embarrassingly common, and I've made this mistake myself. Data from systems in different timezones, joined together without careful date handling, can produce records that appear to belong to the wrong day. The magnitude of the error is usually small — a few percent of records near midnight — which makes it easy to miss if you're not specifically looking for it.</p>
+<hr>
+<h2>How I've Learned to Look</h2>
+<p><strong>Profile new data sources before building on them.</strong> Before writing transformation logic against a new source, spend time understanding what's actually in it. Null rates per column. Distinct value counts. Min/max ranges for numeric fields. Date coverage. Record counts over time. This profiling usually reveals things that weren't in the documentation.</p>
+<p><strong>Compare aggregates to external references.</strong> If your data says X, is there an external source you can sanity-check X against? Transaction volume against bank statements. Customer counts against CRM records. Exact matches are rare — there are always timing differences and definition variations — but major discrepancies are worth investigating.</p>
+<p><strong>Build distribution monitoring into production pipelines.</strong> Not just "did the pipeline run" but "did the data look like we expected." Row counts within normal range. Key metrics within typical bands. Date ranges covering what they should cover. When these checks fail, the pipeline should alert and optionally halt.</p>
+<p><strong>Review what hasn't changed, not just what has.</strong> It's natural to look at data that changes and ask if it changed correctly. But sometimes the most revealing question is about data that should have changed and didn't. Accounts that haven't been updated in an unusually long time. Metrics that have been suspiciously stable when the business has been volatile.</p>
+<hr>
+<h2>The Organisational Part</h2>
+<p>Data quality monitoring is partly technical. But the part that actually matters most is organisational: creating a culture where surfacing data quality issues is easy, expected, and not penalised.</p>
+<p>In environments where reporting data quality problems is seen as creating problems, they don't get reported. They accumulate silently until they're significant enough that ignoring them becomes impossible.</p>
+<p>The best data environments I've worked in had a clear, low-friction path for anyone to raise a data quality issue — not to the data team as a complaint, but as a shared investigation. Something like: "this number looks unexpected, let's understand why."</p>
+<p>That attitude — curiosity rather than defensiveness about data quality — is the thing I'd most want to build if I were setting up a data function from scratch.</p>
+<hr>
+<p>Bad data doesn't announce itself. That's what makes it dangerous, and that's why finding it is skilled work, not just routine QA.</p>
+</article>
+<div class="post-footer">
+  <div><a href="13-the-cost-question-finance-always-asks.html">← Previous</a></div>
+  <a href="../index.html">All posts</a>
+  <div><a href="15-asking-better-questions-of-data.html">Next →</a></div>
+</div>
+<footer><p><a href="https://mayurgohel11.github.io">← Portfolio</a> &nbsp;·&nbsp; <a href="../index.html">All posts</a> &nbsp;·&nbsp; Built with care in Ahmedabad</p></footer>
+</body>
+</html>
